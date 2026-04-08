@@ -1,0 +1,76 @@
+{
+  "name": "smart-iot-h5",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "run-s type-check \"build-only {@}\" --",
+    "preview": "vite preview",
+    "build-only": "vite build",
+    "type-check": "vue-tsc --build",
+    "lint": "run-s lint:*",
+    "lint:oxlint": "oxlint . --fix",
+    "lint:eslint": "eslint . --fix --cache",
+    "format": "prettier --write --experimental-cli src/"
+  },
+  "dependencies": {
+    "@antv/f2": "^5.14.0",
+    "@mapbox/mapbox-gl-draw": "^1.5.1",
+    "@tailwindcss/vite": "^4.2.1",
+    "@turf/turf": "^7.3.4",
+    "@varlet/preset-tailwindcss": "^3.13.1",
+    "@varlet/ui": "^3.13.1",
+    "@vueuse/core": "^14.2.1",
+    "@vueuse/motion": "^3.0.3",
+    "axios": "^1.13.6",
+    "coordtransform": "^2.1.2",
+    "ezuikit-js": "^8.2.6",
+    "mapbox-gl-draw-waypoint": "^1.2.3",
+    "maplibre-gl": "^5.19.0",
+    "md5": "^2.3.0",
+    "pinia": "^3.0.4",
+    "tailwindcss": "^4.2.1",
+    "vue": "^3.5.29",
+    "vue-router": "^5.0.3",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "^1.2.95",
+    "@tsconfig/node24": "^24.0.4",
+    "@types/ezuikit-js": "^8.0.0",
+    "@types/mapbox__mapbox-gl-draw": "^1.4.9",
+    "@types/md5": "^2.3.6",
+    "@types/node": "^24.11.0",
+    "@varlet/import-resolver": "^3.13.1",
+    "@vitejs/plugin-vue": "^6.0.4",
+    "@vitejs/plugin-vue-jsx": "^5.1.4",
+    "@vue/eslint-config-typescript": "^14.7.0",
+    "@vue/tsconfig": "^0.8.1",
+    "eslint": "^10.0.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-oxlint": "~1.50.0",
+    "eslint-plugin-vue": "~10.8.0",
+    "jiti": "^2.6.1",
+    "npm-run-all2": "^8.0.4",
+    "oxlint": "~1.50.0",
+    "postcss-px-to-viewport-8-plugin": "^1.2.5",
+    "prettier": "3.8.1",
+    "sass": "^1.97.3",
+    "typescript": "~5.9.3",
+    "unplugin-auto-import": "^21.0.0",
+    "unplugin-icons": "^23.0.1",
+    "unplugin-vue-components": "^31.0.0",
+    "vite": "beta",
+    "vite-plugin-vue-devtools": "^8.0.6",
+    "vue-tsc": "^3.2.5"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@parcel/watcher"
+    ]
+  }
+}

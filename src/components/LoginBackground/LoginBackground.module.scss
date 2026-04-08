@@ -1,0 +1,89 @@
+/* 登录页背景：网格线、主色光晕、浮动光球、暗角（CSS Modules + SCSS） */
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-iot-primary) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-iot-primary) 10%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 10%, transparent 65%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 10%, transparent 65%);
+}
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  -webkit-filter: blur(80px);
+
+  &.glow1 {
+    width: 320px;
+    height: 320px;
+    top: -120px;
+    left: -80px;
+    background: var(--color-iot-primary);
+    opacity: 0.55;
+  }
+  &.glow2 {
+    width: 280px;
+    height: 280px;
+    top: 40%;
+    right: -100px;
+    background: var(--color-iot-primary);
+    opacity: 0.4;
+  }
+  &.glow3 {
+    width: 240px;
+    height: 240px;
+    bottom: -60px;
+    left: 30%;
+    background: var(--adm-color-success, #22c55e);
+    opacity: 0.35;
+  }
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-iot-primary) 18%, transparent);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid color-mix(in srgb, var(--color-iot-primary) 30%, transparent);
+  opacity: 0.82;
+
+  &.orb1 {
+    width: 220px;
+    height: 220px;
+    top: -60px;
+    left: -60px;
+  }
+  &.orb2 {
+    width: 160px;
+    height: 160px;
+    top: 22%;
+    right: -40px;
+  }
+  &.orb3 {
+    width: 140px;
+    height: 140px;
+    bottom: -30px;
+    left: 12%;
+  }
+  &.orb4 {
+    width: 120px;
+    height: 120px;
+    top: 55%;
+    right: 18%;
+  }
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 90% 90% at 50% 50%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+  pointer-events: none;
+}

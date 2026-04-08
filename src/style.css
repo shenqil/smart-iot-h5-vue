@@ -1,0 +1,115 @@
+/** src/style.css */
+@import 'tailwindcss';
+
+@theme {
+  /* ── 核心品牌色同步 ── */
+  /* 将 Tailwind 的 primary 直接指向 Varlet 的主色变量 */
+  --color-primary: var(--color-primary); 
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+  --color-info: var(--color-info);
+
+  /* ── 业务扩展色 ── */
+  --color-iot-primary: #0ea5e9;
+
+  /* ── 移动端适配断点 ── */
+  --screen-xs: 320px;
+  --screen-sm: 375px;
+  --screen-md: 414px;
+  --screen-lg: 768px;
+}
+
+/* ── 样式优先级管理 ── */
+@layer base {
+  :root {
+    /* 同步 Varlet 的主色调到 CSS 变量 */
+    --color-primary: #0ea5e9;
+    --color-success: #22c55e;
+    --color-warning: #f59e0b;
+    --color-danger: #ef4444;
+    --color-info: #64748b;
+  }
+  
+  /* 修复 Tailwind Preflight 对 Varlet 组件的潜在破坏 */
+  button, input, textarea {
+    font-family: inherit;
+  }
+}
+
+/* ── 安全区 ── */
+:root {
+  /* 刘海屏 / 灵动岛顶部内边距 */
+  --safe-top: env(safe-area-inset-top, 0px);
+  /* Home Indicator / 底部横条内边距 */
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ── 导航栏尺寸 ── */
+:root {
+  /* 顶部 AppBar 内容高度（Varlet AppBar 默认 54px） */
+  --app-bar-height: 54px;
+  /* 顶部 AppBar 实际占位 = 内容高度 + 顶部安全区 */
+  --app-bar-offset: calc(var(--app-bar-height) + var(--safe-top));
+
+  /* 底部 BottomNav 内容高度（Varlet BottomNavigation 默认 50px） */
+  --bottom-nav-height: 50px;
+  /* 底部 BottomNav 实际占位 = 内容高度 + 底部安全区 */
+  --bottom-nav-offset: calc(var(--bottom-nav-height) + var(--safe-bottom));
+}
+
+/* ── 全局视口 & 滚动 ── */
+/*
+ * 适配方案：375px 设计稿下，16px = 4.26667vw
+ * 这样 Tailwind 的 rem 单位 (如 p-4 = 1rem) 就能随视口缩放
+ */
+:root {
+  font-size: 4.26667vw;
+}
+
+@media screen and (min-width: 750px) {
+  :root {
+    font-size: 32px; /* 大屏设备下限制最大缩放，防止 UI 过大 */
+  }
+}
+
+html {
+  overflow-x: hidden;
+}
+html,
+body,
+#app {
+  min-height: 100dvh;
+}
+body {
+  /* 禁止浏览器原生 pull-to-refresh；Varlet PullRefresh 使用自己的 touch 事件实现 */
+  overscroll-behavior-x: none;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── 移动端基础体验 ── */
+body {
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    'Helvetica Neue',
+    Helvetica,
+    Segoe UI,
+    Arial,
+    Roboto,
+    'PingFang SC',
+    'miui',
+    'Hiragino Sans GB',
+    'Microsoft Yahei',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}

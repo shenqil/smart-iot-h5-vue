@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>AI+5G 智能网</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+    <!--
+      版本热更新检测
+      构建时 vite 插件会注入 <meta name="app-version"> 并生成 /version.txt，
+      此脚本定期比对两者，版本不一致时自动刷新页面。
+    -->
+    <script>
+      ;(function () {
+        'use strict'
+
+        /* ---------- 配置 ---------- */
+        var POLL_INTERVAL = 10 * 60 * 1000 // 轮询间隔：10 分钟
+        var THROTTLE_GAP = 5 * 1000 // 节流间隔：5 秒，防止事件密集触发
+
+        /* ---------- 读取构建时写入的版本号 ---------- */
+        var meta = document.querySelector('meta[name="app-version"]')
+        var LOCAL_VERSION = meta && meta.content
+        if (!LOCAL_VERSION) return // 开发环境无此 meta，直接跳过
+
+        /* ---------- 节流状态 ---------- */
+        var lastCheckTime = 0
+
+        /**
+         * 拉取远端 version.txt 并与本地版本比对，
+         * 不一致则强制刷新；请求失败时静默忽略。
+         */
+        function checkForUpdate() {
+          var now = Date.now()
+          if (now - lastCheckTime < THROTTLE_GAP) return
+          lastCheckTime = now
+
+          fetch('version.txt?_t=' + now, { cache: 'no-store' })
+            .then(function (res) {
+              return res.ok ? res.text() : null
+            })
+            .then(function (remoteVersion) {
+              if (remoteVersion && remoteVersion.trim() !== LOCAL_VERSION) {
+                window.location.reload()
+              }
+            })
+            .catch(function () {
+              /* 网络异常静默跳过 */
+            })
+        }
+
+        /* ---------- 触发时机 ---------- */
+        checkForUpdate() // 首次加载立即检测
+        setInterval(checkForUpdate, POLL_INTERVAL) // 定时轮询
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') checkForUpdate() // 标签页切回可见
+        })
+        window.addEventListener('focus', checkForUpdate) // 窗口获得焦点
+        window.addEventListener('pageshow', function (e) {
+          if (e.persisted) checkForUpdate() // 从 BFCache 恢复
+        })
+      })()
+    </script>
+  </body>
+</html>
