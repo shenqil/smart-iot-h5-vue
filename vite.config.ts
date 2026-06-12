@@ -21,7 +21,7 @@ import { versionPlugin } from './plugins/vite-plugin-version'
 // CDN 模块配置（build 时走 CDN，dev 时走 node_modules）
 const cdnModules = [
   { name: 'vue', var: 'Vue', path: 'dist/vue.runtime.global.prod.js' },
-  { name: '@varlet/ui', var: 'Varlet', path: 'umd/varlet.js' },
+  { name: '@varlet/ui', var: 'Varlet', path: 'umd/varlet.js', css: 'lib/varlet.css' },
   {
     name: 'maplibre-gl',
     var: 'maplibregl',
@@ -53,7 +53,7 @@ export default defineConfig(({ mode, command }) => {
 
       // 3. CDN 自动处理 (Vite 8 / Rolldown 适配版)
       cdnPlugin({
-        prodUrl: 'https://cdn.osyb.cn/npm/{name}@{version}/{path}',
+        prodUrl: 'https://cdn.jsdelivr.net/npm/{name}@{version}/{path}',
         modules: cdnModules,
       }),
 
